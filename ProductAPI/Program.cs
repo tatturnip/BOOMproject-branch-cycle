@@ -54,4 +54,15 @@ using (var scope = app.Services.CreateScope())
 app.MapGet("/productAPI", async (ProductDb db) =>
     await db.Products.ToListAsync());
 
+    
+
+
+app.MapPost("/productAPI", async (Product product, ProductDb db) =>
+{
+    db.Products.Add(product);
+    await db.SaveChangesAsync();
+
+    return Results.Created("/productAPI", product);
+});
+
 app.Run();
